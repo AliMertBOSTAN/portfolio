@@ -2,6 +2,9 @@ import React, { createContext, useState, useContext, useEffect } from 'react'
 
 const ThemeContext = createContext()
 
+// Kış modu aralık, ocak ve şubatta kendiliğinden açılır; ayarlardan yapılan seçim önceliklidir
+const isWinterSeason = () => [11, 0, 1].includes(new Date().getMonth())
+
 export const useTheme = () => {
   const context = useContext(ThemeContext)
   if (!context) {
@@ -16,6 +19,16 @@ export const ThemeProvider = ({ children }) => {
     return localStorage.getItem('theme') || 'dark'
   })
 
+  const [winter, setWinterState] = useState(() => {
+    const saved = localStorage.getItem('winter')
+    return saved ? saved === 'on' : isWinterSeason()
+  })
+
+  const setWinter = (on) => {
+    localStorage.setItem('winter', on ? 'on' : 'off')
+    setWinterState(on)
+  }
+
   useEffect(() => {
     // Tema değiştiğinde localStorage'a kaydet
     localStorage.setItem('theme', theme)
@@ -29,7 +42,7 @@ export const ThemeProvider = ({ children }) => {
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, winter, setWinter }}>
       {children}
     </ThemeContext.Provider>
   )

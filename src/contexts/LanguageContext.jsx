@@ -94,6 +94,10 @@ const translations = {
     theme: "Tema",
     dark: "Koyu",
     light: "Açık",
+    winterMode: "Kış Modu",
+    on: "Açık",
+    off: "Kapalı",
+    snowHint: "Basılı tutup sürükle, kar topu yap. Bırakınca fırlar!",
     language: "Dil",
     turkish: "Türkçe",
     english: "English"
@@ -180,6 +184,10 @@ const translations = {
     theme: "Theme",
     dark: "Dark",
     light: "Light",
+    winterMode: "Winter Mode",
+    on: "On",
+    off: "Off",
+    snowHint: "Press and drag to roll a snowball. Let go to throw it!",
     language: "Language",
     turkish: "Türkçe",
     english: "English"

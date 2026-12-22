@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'rea
 import { FaFileAlt } from 'react-icons/fa'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTheme } from '../contexts/ThemeContext'
+import WinterScene from './WinterScene'
 import './Hero.css'
 
 const HeroChain3D = lazy(() => import('./HeroChain3D'))
@@ -17,7 +18,7 @@ const supportsWebGL = () => {
 
 function Hero() {
   const { t, language } = useLanguage()
-  const { theme } = useTheme()
+  const { theme, winter } = useTheme()
   const canvasRef = useRef(null)
   const heroRef  = useRef(null)
   const [can3D]  = useState(supportsWebGL)
@@ -113,6 +114,26 @@ function Hero() {
     }
   }, [titles])
 
+  // ── Spotlight follows the cursor ───────────────────────────
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero) return
+    const onMove = (e) => {
+      const r = hero.getBoundingClientRect()
+      hero.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      hero.style.setProperty('--my', `${e.clientY - r.top}px`)
+      hero.classList.add('spotlit')
+    }
+    const onLeave = () => hero.classList.remove('spotlit')
+    hero.addEventListener('mousemove', onMove)
+    hero.addEventListener('mouseleave', onLeave)
+    return () => {
+      hero.removeEventListener('mousemove', onMove)
+      hero.removeEventListener('mouseleave', onLeave)
+    }
+  }, [])
+
+  // ── Particle network (winter mode replaces it with WinterScene) ──
   useEffect(() => {
     const canvas = canvasRef.current
     const hero   = heroRef.current
@@ -153,15 +174,11 @@ function Hero() {
       const r = hero.getBoundingClientRect()
       mouse.x = e.clientX - r.left
       mouse.y = e.clientY - r.top
-      hero.style.setProperty('--mx', `${mouse.x}px`)
-      hero.style.setProperty('--my', `${mouse.y}px`)
-      hero.classList.add('spotlit')
     }
 
     const onLeave = () => {
       mouse.x = -9999
       mouse.y = -9999
-      hero.classList.remove('spotlit')
     }
 
     const onClick = (e) => {
@@ -257,11 +274,13 @@ function Hero() {
       hero.removeEventListener('mouseleave', onLeave)
       hero.removeEventListener('click', onClick)
     }
-  }, [theme])
+  }, [theme, winter])
 
   return (
-    <section id="home" className="hero" ref={heroRef}>
-      <canvas ref={canvasRef} className="particles-canvas" aria-hidden="true" />
+    <section id="home" className={`hero${winter ? ' winter' : ''}`} ref={heroRef}>
+      {winter
+        ? <WinterScene />
+        : <canvas ref={canvasRef} className="particles-canvas" aria-hidden="true" />}
       {can3D && (
         <Suspense fallback={null}>
           <HeroChain3D mintRef={mintRef} titles={titles} />

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { FaHome, FaScroll, FaCog, FaMoon, FaSun, FaGlobe } from 'react-icons/fa'
+import { FaHome, FaScroll, FaCog, FaMoon, FaSun, FaGlobe, FaSnowflake } from 'react-icons/fa'
 import { useTheme } from '../contexts/ThemeContext'
 import { useLanguage } from '../contexts/LanguageContext'
 import './BottomNav.css'
@@ -8,7 +8,7 @@ import './BottomNav.css'
 function BottomNav() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { theme, toggleTheme } = useTheme()
+  const { theme, toggleTheme, winter, setWinter } = useTheme()
   const { language, changeLanguage, t } = useLanguage()
   const [showSettings, setShowSettings] = useState(false)
 
@@ -48,6 +48,26 @@ function BottomNav() {
                 onClick={() => handleThemeChange('light')}
               >
                 <FaSun /> {t('light')}
+              </button>
+            </div>
+          </div>
+
+          <div className="settings-section">
+            <h4 className="settings-title">{t('winterMode')}</h4>
+            <div className="settings-options">
+              <button
+                className={`settings-option ${winter ? 'active' : ''}`}
+                aria-pressed={winter}
+                onClick={() => setWinter(true)}
+              >
+                <FaSnowflake /> {t('on')}
+              </button>
+              <button
+                className={`settings-option ${!winter ? 'active' : ''}`}
+                aria-pressed={!winter}
+                onClick={() => setWinter(false)}
+              >
+                {t('off')}
               </button>
             </div>
           </div>

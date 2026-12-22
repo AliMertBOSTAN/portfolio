@@ -1,0 +1,73 @@
+/* ── Winter mode: snow, snowballs and string lights in the hero ── */
+.winter-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.winter-back  { z-index: 0; }   /* flakes and ground, behind the text */
+.winter-front { z-index: 4; }   /* snowballs roll over everything */
+
+.hero.winter {
+  cursor: grab;
+  /* Sideways drags make snowballs; vertical swipes still scroll the page */
+  touch-action: pan-y pinch-zoom;
+}
+
+.hero.winter.rolling,
+.hero.winter.rolling * {
+  cursor: grabbing !important;
+}
+
+.winter-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.winter-lights path {
+  fill: none;
+  stroke: rgba(148, 179, 212, 0.45);
+  stroke-width: 1.3;
+}
+
+.winter-lights g {
+  fill: currentColor;
+  animation: winter-twinkle 3.2s ease-in-out infinite;
+}
+
+.winter-lights .winter-cap {
+  fill: #4a5f7a;
+}
+
+@keyframes winter-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+.winter-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 112px;
+  z-index: 2;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.winter-hint.done {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-lights g { animation: none; }
+}
