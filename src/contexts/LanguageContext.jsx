@@ -98,6 +98,7 @@ const translations = {
     on: "Açık",
     off: "Kapalı",
     snowHint: "Basılı tutup sürükle, kar topu yap. Bırakınca fırlar!",
+    snowmanHint: "Üç kar topunu üst üste koy, kardan adam olsun!",
     language: "Dil",
     turkish: "Türkçe",
     english: "English"
@@ -188,6 +189,7 @@ const translations = {
     on: "On",
     off: "Off",
     snowHint: "Press and drag to roll a snowball. Let go to throw it!",
+    snowmanHint: "Stack three snowballs to build a snowman!",
     language: "Language",
     turkish: "Türkçe",
     english: "English"
